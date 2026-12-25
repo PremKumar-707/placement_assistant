@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI-Based Placement Training App (PlaceAI)
 
 A full-stack placement preparation application built with **FastAPI + SQLAlchemy + SQLite** on the backend and **React + TypeScript + Vite** on the frontend.
@@ -83,3 +84,7 @@ npm run build
 - `DATABASE_URL` — override SQLite path with another SQLAlchemy URL (e.g., MySQL/PostgreSQL).
 - `SECRET_KEY` — signing secret for bearer tokens (set in production).
 - `CORS_ORIGINS` — comma-separated list of allowed frontend origins.
+=======
+# placement_assistant
+The AI-Based Placement Training App is a smart web application developed to help college students prepare practically for campus placement opportunities.
+>>>>>>> e840ddd14b435b3e1e81164edb1519b821523130
