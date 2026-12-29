@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  BookOpen,
   Brain,
   Code2,
   LayoutDashboard,
@@ -8,16 +9,19 @@ import {
   MessageSquare,
   Sparkles,
   UserCheck,
+  Video,
   X,
 } from 'lucide-react';
 import type { Student } from '../api/auth';
 import Dashboard from '../components/Dashboard';
 import AptitudeModule from '../components/AptitudeModule';
+import AptitudeSyllabusModule from '../components/AptitudeSyllabusModule';
 import GroupDiscussionModule from '../components/GroupDiscussionModule';
+import VisualGDModule from '../components/VisualGDModule';
 import ProgrammingModule from '../components/ProgrammingModule';
 import HRInterviewModule from '../components/HRInterviewModule';
 
-export type ModuleKey = 'dashboard' | 'aptitude' | 'gd' | 'programming' | 'hr';
+export type ModuleKey = 'dashboard' | 'syllabus' | 'aptitude' | 'gd' | 'visual_gd' | 'programming' | 'hr';
 
 interface DashboardPageProps {
   student: Student;
@@ -26,8 +30,10 @@ interface DashboardPageProps {
 
 const NAV_ITEMS: { key: ModuleKey; label: string; icon: typeof LayoutDashboard }[] = [
   { key: 'dashboard', label: 'Overview', icon: LayoutDashboard },
+  { key: 'syllabus', label: 'Aptitude Syllabus', icon: BookOpen },
   { key: 'aptitude', label: 'Aptitude Test', icon: Brain },
   { key: 'gd', label: 'Group Discussion', icon: MessageSquare },
+  { key: 'visual_gd', label: 'Visual GD Studio', icon: Video },
   { key: 'programming', label: 'Programming Lab', icon: Code2 },
   { key: 'hr', label: 'HR Interview', icon: UserCheck },
 ];
@@ -105,8 +111,12 @@ export default function DashboardPage({ student, onLogout }: DashboardPageProps)
 
         <main className="main-content">
           {active === 'dashboard' && <Dashboard onNavigate={selectModule} />}
+          {active === 'syllabus' && <AptitudeSyllabusModule />}
           {active === 'aptitude' && <AptitudeModule />}
           {active === 'gd' && <GroupDiscussionModule />}
+          {active === 'visual_gd' && (
+            <VisualGDModule studentId={student.id} studentName={student.name} />
+          )}
           {active === 'programming' && <ProgrammingModule />}
           {active === 'hr' && <HRInterviewModule />}
         </main>

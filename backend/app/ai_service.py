@@ -460,3 +460,53 @@ def generate_recommendations(module_scores: Dict[str, float]) -> List[str]:
     if not recs:
         recs.append("Great momentum across every module! Try Hard difficulty questions to sharpen your interview edge.")
     return recs[:3]
+
+
+def parse_resume_text(content: str) -> Dict[str, Any]:
+    \"\"\"Parse resume text to extract structured information.\"\"\"
+    import re
+    from typing import Dict, Any, List
+
+    text = content.strip()
+
+    skill_keywords = [
+        \"python\", \"java\", \"javascript\", \"c++\", \"c#\", \"ruby\", \"go\", \"rust\",
+        \"docker\", \"kubernetes\", \"aws\", \"gcp\", \"azure\", \"sql\", \"mysql\",
+        \"postgresql\", \"mongodb\", \"redis\", \"elasticsearch\", \"git\",
+        \"tensorflow\", \"pytorch\", \"scikit-learn\", \"node.js\", \"react\",
+        \"angular\", \"vue\", \"django\", \"flask\", \"express\", \"fastapi\",
+        \"html\", \"css\", \"typescript\", \"webpack\", \"jenkins\", \"ci/cd\",
+        \"agile\", \"scrum\", \"tdd\", \"bdd\", \"rest\", \"api\", \"microservices\",
+        \"machine learning\", \"data analysis\", \"data science\", \"excel\",
+        \"webpack\", \"bash\", \"linux\", \"windows\", \"macos\"
+    ]
+
+    lower_text = text.lower()
+    found_skills: List[str] = []
+    for skill in skill_keywords:
+        if re.search(rf\"\\b{re.escape(skill)}\\b\", lower_text):
+            found_skills.append(skill)
+
+    experience_matches = re.findall(r\"(\\d+)\\s*(?:years?|months?)\", lower_text)
+    experience = [f\"{match[0]} {match[1].strip()}s\" for match in experience_matches] if experience_matches else []
+
+    project_keywords = [\"project\", \"developed\", \"built\", \"created\", \"implemented\"]
+    projects: List[str] = []
+    for line in text.split(\"\\n\"):
+        line_lower = line.lower().strip()
+        if any(kw in line_lower for kw in project_keywords):
+            if len(line) > 10 and not line.startswith((\"-\", \"*\", \"\\d+\.\")):
+                projects.append(line.strip())
+
+    if not projects:
+        lines = [l.strip() for l in text.split(\"\\n\") if l.strip()]
+        projects = lines[-3:] if lines else []
+
+    parsed_text = text
+
+    return {
+        \"parsed_text\": parsed_text,
+        \"skills_extracted\": list(set(found_skills)),
+        \"experience_extracted\": experience,
+        \"projects_extracted\": projects[:5],
+    }

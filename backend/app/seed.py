@@ -3,6 +3,7 @@
 import json
 from sqlalchemy.orm import Session
 from app.models import AptitudeQuestion, GDTopic, HRQuestion, ProgrammingQuestion
+from app.syllabus_seed import seed_syllabus
 
 
 APTITUDE_SEED = [
@@ -491,3 +492,4 @@ def seed_database(db: Session) -> None:
             db.add(HRQuestion(**item))
 
     db.commit()
+    seed_syllabus(db)

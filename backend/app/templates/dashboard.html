@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Syllabus - Placement Training App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg-secondary: #12121a;
+            --fg: #e8e8f0;
+            --muted: #6b6b80;
+            --accent: #00d4aa;
+            --accent-dim: rgba(0, 212, 170, 0.15);
+            --card: #1a1a24;
+            --border: #2a2a3a;
+            --quantitative: #3b82f6;
+            --logical: #10b981;
+            --verbal: #8b5cf6;
+        }
+        [data-theme="light"] {
+            --bg: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --fg: #1e293b;
+            --muted: #64748b;
+            --accent: #059669;
+            --accent-dim: rgba(5, 150, 105, 0.15);
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --quantitative: #60a5fa;
+            --logical: #34d399;
+            --verbal: #a78bfa;
+        }
+        * { box-sizing: border-box; }
+        body { font-family: "Inter", sans-serif; background-color: var(--bg); color: var(--fg); min-height: 100vh; }
+        .bg-pattern { background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 212, 170, 0.15), transparent), radial-gradient(ellipse 60% 40% at 100% 100%, rgba(139, 92, 246, 0.12), transparent); }
+        .bg-pattern-light { background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(5, 150, 105, 0.08), transparent), radial-gradient(ellipse 60% 40% at 100% 100%, rgba(139, 92, 246, 0.08), transparent); }
+        .gradient-bg { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-secondary) 100%); }
+        .gradient-bg-light { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-secondary) 100%); }
+        .card { background-color: var(--card); border: 1px solid var(--border); border-radius: 12px; backdrop-filter: blur(8px); }
+        .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dim)); color: white; padding: 12px 24px; border-radius: 8; font-weight: 500; border: none; cursor: pointer; transition: all 0.2s ease; width: 100%; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0, 212, 170, 0.3); }
+        .btn-secondary { background: transparent; color: var(--fg); padding: 12px 24px; border-radius: 8; font-weight: 500; border: 1px solid var(--border); cursor: pointer; transition: all 0.2s ease; }
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+        .topic-btn { background: transparent; color: var(--muted); padding: 8px 16px; border-radius: 20px; font-size: 0.875rem; font-weight: 500; border: 1px solid transparent; cursor: pointer; transition: all 0.2s ease; margin: 2px; }
+        .topic-btn:hover { border-color: var(--border); color: var(--fg); }
+        .topic-btn.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
+        .topic-btn.attempted { background: rgba(0, 212, 170, 0.1); color: var(--accent); border-color: var(--accent); }
+        .topic-btn.completed { background: var(--accent); color: white; box-shadow: 0 0 15px rgba(0, 212, 170, 0.4); }
+        .progress-bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+        .stat-number { font-size: 2.5rem; font-weight: 700; background: linear-gradient(135deg, var(--fg), var(--muted)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        @media (max-width: 640px) { .stat-number { font-size: 1.75rem; } }
+</style>
+</head>
+<body class="bg-pattern min-h-screen pb-24">
