@@ -462,51 +462,112 @@ def generate_recommendations(module_scores: Dict[str, float]) -> List[str]:
     return recs[:3]
 
 
+import re
+from typing import Dict, Any, List
+
+
 def parse_resume_text(content: str) -> Dict[str, Any]:
-    \"\"\"Parse resume text to extract structured information.\"\"\"
-    import re
-    from typing import Dict, Any, List
+    """Parse resume text to extract structured information."""
 
     text = content.strip()
+    lower_text = text.lower()
+
+    # -----------------------------
+    # 1. Extract Skills
+    # -----------------------------
 
     skill_keywords = [
-        \"python\", \"java\", \"javascript\", \"c++\", \"c#\", \"ruby\", \"go\", \"rust\",
-        \"docker\", \"kubernetes\", \"aws\", \"gcp\", \"azure\", \"sql\", \"mysql\",
-        \"postgresql\", \"mongodb\", \"redis\", \"elasticsearch\", \"git\",
-        \"tensorflow\", \"pytorch\", \"scikit-learn\", \"node.js\", \"react\",
-        \"angular\", \"vue\", \"django\", \"flask\", \"express\", \"fastapi\",
-        \"html\", \"css\", \"typescript\", \"webpack\", \"jenkins\", \"ci/cd\",
-        \"agile\", \"scrum\", \"tdd\", \"bdd\", \"rest\", \"api\", \"microservices\",
-        \"machine learning\", \"data analysis\", \"data science\", \"excel\",
-        \"webpack\", \"bash\", \"linux\", \"windows\", \"macos\"
+        "python", "java", "javascript", "c++", "c#", "ruby", "go", "rust",
+        "docker", "kubernetes", "aws", "gcp", "azure", "sql", "mysql",
+        "postgresql", "mongodb", "redis", "elasticsearch", "git",
+        "tensorflow", "pytorch", "scikit-learn", "node.js", "react",
+        "angular", "vue", "django", "flask", "express", "fastapi",
+        "html", "css", "typescript", "webpack", "jenkins", "ci/cd",
+        "agile", "scrum", "tdd", "bdd", "rest", "api", "microservices",
+        "machine learning", "data analysis", "data science", "excel",
+        "bash", "linux", "windows", "macos"
     ]
 
-    lower_text = text.lower()
     found_skills: List[str] = []
+
     for skill in skill_keywords:
-        if re.search(rf\"\\b{re.escape(skill)}\\b\", lower_text):
+        pattern = rf"(?<!\w){re.escape(skill)}(?!\w)"
+
+        if re.search(pattern, lower_text):
             found_skills.append(skill)
 
-    experience_matches = re.findall(r\"(\\d+)\\s*(?:years?|months?)\", lower_text)
-    experience = [f\"{match[0]} {match[1].strip()}s\" for match in experience_matches] if experience_matches else []
+    # Remove duplicates while preserving order
+    found_skills = list(dict.fromkeys(found_skills))
 
-    project_keywords = [\"project\", \"developed\", \"built\", \"created\", \"implemented\"]
+    # -----------------------------
+    # 2. Extract Experience
+    # -----------------------------
+
+    experience_matches = re.findall(
+        r"\b(\d+(?:\.\d+)?)\s*(years?|months?)\b",
+        lower_text
+    )
+
+    experience: List[str] = [
+        f"{number} {unit}"
+        for number, unit in experience_matches
+    ]
+
+    # -----------------------------
+    # 3. Extract Projects
+    # -----------------------------
+
+    project_keywords = [
+        "project",
+        "developed",
+        "built",
+        "created",
+        "implemented"
+    ]
+
     projects: List[str] = []
-    for line in text.split(\"\\n\"):
-        line_lower = line.lower().strip()
-        if any(kw in line_lower for kw in project_keywords):
-            if len(line) > 10 and not line.startswith((\"-\", \"*\", \"\\d+\.\")):
-                projects.append(line.strip())
 
+    for line in text.splitlines():
+
+        line = line.strip()
+        line_lower = line.lower()
+
+        if any(
+            re.search(rf"\b{re.escape(kw)}\b", line_lower)
+            for kw in project_keywords
+        ):
+            if len(line) > 10:
+
+                # Remove bullet points and numbered prefixes
+                cleaned_line = re.sub(
+                    r"^(?:[-*•]\s*|\d+[.)]\s*)",
+                    "",
+                    line
+                ).strip()
+
+                if cleaned_line:
+                    projects.append(cleaned_line)
+
+    # Fallback if no projects are detected
     if not projects:
-        lines = [l.strip() for l in text.split(\"\\n\") if l.strip()]
+        lines = [
+            line.strip()
+            for line in text.splitlines()
+            if line.strip()
+        ]
+
         projects = lines[-3:] if lines else []
 
-    parsed_text = text
+    # Remove duplicate projects
+    projects = list(dict.fromkeys(projects))
+
+    # -----------------------------
+    # 4. Return Structured Data
+    # -----------------------------
 
     return {
-        \"parsed_text\": parsed_text,
-        \"skills_extracted\": list(set(found_skills)),
-        \"experience_extracted\": experience,
-        \"projects_extracted\": projects[:5],
+        "parsed_text": text,
+        "skills_extracted": found_skills,
+        "experience_extracted": experience,
+        "projects_extracted": projects[:5]
     }

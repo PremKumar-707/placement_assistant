@@ -233,6 +233,20 @@ class HRSubmitRequest(BaseModel):
     answer: str = Field(..., min_length=15, max_length=10000)
 
 
+class InterviewQuestionOut(BaseModel):
+    id: int
+    question: str
+    category: str
+    difficulty_level: str = "Medium"
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class InterviewAnswerSubmit(BaseModel):
+    question_id: int
+    answer: str = Field(..., min_length=15, max_length=10000)
+
+
 class InterviewResultOut(BaseModel):
     id: int
     student_id: int
@@ -247,11 +261,77 @@ class InterviewResultOut(BaseModel):
     created_at: Optional[datetime] = None
 
 
+class InterviewResumeOut(BaseModel):
+    id: int
+    student_id: int
+    original_filename: str
+    file_path: str
+    parsed_text: Optional[str] = None
+    skills_extracted: List[str] = []
+    experience_extracted: List[str] = []
+    projects_extracted: List[str] = []
+    created_at: Optional[datetime] = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+
+class InterviewEvaluationOut(BaseModel):
+    id: int
+    session_id: int
+    participant_name: str
+    overall_score: Optional[float] = None
+    communication: Optional[float] = None
+    answer_relevance: Optional[float] = None
+    fluency: Optional[float] = None
+    logical_thinking: Optional[float] = None
+    problem_solving: Optional[float] = None
+    professionalism: Optional[float] = None
+    answer_structure: Optional[float] = None
+    has_speech_data: bool = False
+    strengths: List[str] = []
+    improvements: List[str] = []
+    evidence_quotes: List[str] = []
+    rubric_breakdown: List[str] = []
+    summary: str = ""
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class HRStats(BaseModel):
     total_answers: int
     avg_score: float
     best_score: float
     categories_practiced: int
+
+
+class InterviewSessionCreate(BaseModel):
+    job_role: str = Field(..., max_length=120)
+    experience_level: str = Field(..., max_length=50)
+    difficulty_level: str = Field(..., max_length=30)
+    duration_minutes: int = Field(..., ge=1, le=180)
+    language: str = Field(..., max_length=50)
+    avatar_id: str = Field(..., max_length=100)
+    voice_id: str = Field(..., max_length=100)
+    resume_content: Optional[str] = Field(default=None, max_length=5000)
+
+
+class InterviewSessionOut(BaseModel):
+    id: int
+    student_id: int
+    job_role: str
+    experience_level: str
+    difficulty_level: str
+    duration_minutes: int
+    language: str
+    avatar_id: str
+    voice_id: str
+    resume_content: Optional[str] = None
+    status: str
+    started_at: Optional[datetime] = None
+    ended_at: Optional[datetime] = None
+    created_at: Optional[datetime] = None
+
+    model_config = ConfigDict(from_attributes=True)
 
 
 # --- Dashboard ---

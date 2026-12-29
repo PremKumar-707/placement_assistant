@@ -267,6 +267,9 @@ class InterviewSession(Base):
     interview_evaluations = relationship(
         "InterviewEvaluation", back_populates="session", cascade="all, delete-orphan"
     )
+    interview_questions = relationship(
+        "InterviewQuestion", back_populates="session", cascade="all, delete-orphan"
+    )
 
 
 class InterviewQuestion(Base):

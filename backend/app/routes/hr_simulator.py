@@ -9,9 +9,10 @@ from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, File
 from sqlalchemy.orm import Session
 from sqlalchemy import select, and_
 
-from app.ai_service import evaluate_hr_answer, generate_ai_question, parse_resume_text, generate_resume_based_questions
+from app.ai_service import evaluate_hr_answer, parse_resume_text
 from app.database import get_db
 from app.models import Student, InterviewSession, InterviewQuestion, InterviewTranscript, InterviewEvaluation, InterviewResume
+from app.security import get_current_student
 from app.schemas import (
     InterviewSessionCreate,
     InterviewSessionOut,
@@ -22,6 +23,7 @@ from app.schemas import (
     InterviewResumeOut,
     HRStats,
 )
+router = APIRouter()
 
 # --- Session Management ---
 
